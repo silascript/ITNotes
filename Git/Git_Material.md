@@ -6,7 +6,7 @@ tags:
   - material
   - list
 created: 2025-02-27 18:12:38
-modified: 2026-11-04 23:29:03
+modified: 2026-11-14 21:05:15
 ---
 
 # Git 资料清单
@@ -35,6 +35,7 @@ modified: 2026-11-04 23:29:03
 ### github
 
 * [如何解决GitHub推送超过2GB限制问题：完整解决方案 - 阿小信的博客](https://blog.axiaoxin.com/post/git-batch-push/)
+* [如何使用jsDelivr+Github 实现免费CDN加速](https://zhuanlan.zhihu.com/p/346643522)
 
 ### gitlab
 

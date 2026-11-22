@@ -14,7 +14,7 @@ tags:
   - xray
   - 机场
 created: 2024-05-25 22:58:31
-modified: 2026-11-14 20:12:31
+modified: 2026-11-15 02:10:57
 ---
 
 # 梯子笔记
@@ -1625,6 +1625,10 @@ sudo systemctl start v2raya
 #### 设置
 
 「直链 DNS」那里设置下，如使用 `114.114.115.115`。
+
+### GUI for Clash
+
+[GUI for Clash](https://github.com/GUI-for-Cores/GUI.for.Clash) 是一个用 [TypeScript](../JS/TypeScript/TypeScript_Note.md) 和 [GoLang](../GoLang/GoLang_Note.md) 写的 Clash 客户端。
 
 ### SurfBoard
 

@@ -9,7 +9,7 @@ tags:
   - jdk
   - list
 created: 2024-08-28 23:40:22
-modified: 2026-07-14 19:59:26
+modified: 2026-11-24 03:23:04
 ---
 
 # Java 资料清单
@@ -109,6 +109,11 @@ modified: 2026-07-14 19:59:26
 
 * [【Java 21 新特性】顺序集合（Sequenced Collections）-CSDN博客](https://blog.csdn.net/qq_33589510/article/details/135333916)
 * [java21新特性之顺序集合](https://blog.csdn.net/u022812849/article/details/142872235)
+
+## 虚拟机及字节码
+
+* [JVM 栈帧之操作数栈与局部变量表 转 - myseries - 博客园](https://www.cnblogs.com/myseries/p/12871398.html)
+* [\[Java虚拟机\] 栈帧、操作数栈和局部变量表 \| Glemontree's blog \| day day up!](https://glemontree.github.io/2020/01/05/%5BJava%E8%99%9A%E6%8B%9F%E6%9C%BA%5D%20%E6%A0%88%E5%B8%A7%E3%80%81%E6%93%8D%E4%BD%9C%E6%95%B0%E6%A0%88%E5%92%8C%E5%B1%80%E9%83%A8%E5%8F%98%E9%87%8F%E8%A1%A8/)
 
 ---
 

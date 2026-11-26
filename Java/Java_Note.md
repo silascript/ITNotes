@@ -7,7 +7,7 @@ tags:
   - Eclipse
   - dbeaver
 created: 2023-01-30 11:19:11
-modified: 2026-09-17 04:26:45
+modified: 2026-11-26 00:49:17
 ---
 
 # Java 笔记
@@ -391,7 +391,7 @@ sdk install tomcat 11.0.18
 
 ### <span id="java_commands_javac">javac</span>
 
-`javac` 是 java 的编译命令，将 `.java`文件编译成`.class` 文件，就靠这个命令。
+`javac` 是 java 的编译命令，将 `.java` 文件编译成 `.class` 文件，就靠这个命令。
 
 命令语法：`javac <options> <source files>`
 
@@ -559,7 +559,7 @@ public class Demo_1{
     flags: (0x0009) ACC_PUBLIC, ACC_STATIC
     Code:
       stack=2, locals=2, args_size=1
-         0: iconst_0地
+         0: iconst_0
          1: istore_1
          2: bipush        15
          4: istore_1

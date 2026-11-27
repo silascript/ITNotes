@@ -7,7 +7,7 @@ tags:
   - aria2
   - motrix
 created: 2026-05-14 19:50:19
-modified: 2026-05-14 19:55:38
+modified: 2026-11-27 10:55:46
 ---
 
 # 下载器笔记
@@ -34,6 +34,45 @@ modified: 2026-05-14 19:55:38
 Motrix Next 把底层框架换成 [Tauri 2](https://v2.tauri.app)，体积缩减明显。
 
 ![Motrix Next screenshot](https://github.com/AnInsomniacy/motrix-next/raw/main/docs/media/screenshot-dark.png)
+
+### Rayburst
+
+[Motrix Next](#Motrix%20Next) 更名为「Rayburst」。
+
+#### 卸载旧版 Motrix-Net
+
+先查找：
+
+```Shell
+sudo pacman -Qs motrix-next
+
+
+```
+
+```shell
+local/motrix-next-bin 3.9.9-1
+    A full-featured download manager rebuilt with Tauri 2, Vue 3, and Rust
+```
+
+卸载：
+
+```shell
+yay -R local/motrix-next-bin
+```
+
+清理配置文件或缓存等：
+
+```shell
+rm .local/share/applications/motrix-next-handler.desktop
+```
+
+```shell
+rm -rf .config/com.motrix.next
+```
+
+```shell
+rm -rf .local/share/com.motrix.next
+```
 
 ---
 

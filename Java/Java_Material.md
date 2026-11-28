@@ -9,7 +9,7 @@ tags:
   - jdk
   - list
 created: 2024-08-28 23:40:22
-modified: 2026-11-24 03:23:04
+modified: 2026-11-27 20:50:41
 ---
 
 # Java 资料清单
@@ -109,6 +109,10 @@ modified: 2026-11-24 03:23:04
 
 * [【Java 21 新特性】顺序集合（Sequenced Collections）-CSDN博客](https://blog.csdn.net/qq_33589510/article/details/135333916)
 * [java21新特性之顺序集合](https://blog.csdn.net/u022812849/article/details/142872235)
+
+### 泛型
+
+* [让泛型的思维扎根在脑海——深刻理解泛型 - 姜承轩 - 博客园](https://www.cnblogs.com/green-jcx/p/16671687.html)
 
 ## 虚拟机及字节码
 

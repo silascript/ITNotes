@@ -4,7 +4,7 @@ tags:
   - markdown
   - mermaid
 created: 2026-06-06 19:29:54
-modified: 2026-06-06 19:40:50
+modified: 2026-11-28 20:49:08
 ---
 
 # Mermaid 笔记
@@ -117,7 +117,7 @@ classDiagram
 	class Collection{
 		<<interface>>
 	}
-	class List
+	class List~E~
 
 	Collection <|.. List
 

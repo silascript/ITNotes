@@ -10,7 +10,7 @@ tags:
   - shell
   - network
 created: 2023-08-18 19:44:52
-modified: 2026-11-03 10:44:44
+modified: 2026-11-29 02:09:48
 ---
 
 # Linux 笔记
@@ -1563,6 +1563,22 @@ http-accept-gzip=true
 下面介绍几款，用得比较多的基于 aria2 的下载器。
 
 * [Aria UI](../Tools/Downloader_Note.md#Aria%20UI)
+
+##### <span id="linux_network_command_downloader_aria2next">aria2-next</span>
+
+[aria2-next](https://github.com/AnInsomniacy/aria2-next) 是「下一代」的 [aria2](#<linux_network_command_downloader_aria2)
+
+aria2-next 使用 `aria2-next` 命令。
+
+快速示例：
+
+```shell
+aria2-next https://example.com/file.iso
+aria2-next 'magnet:?xt=urn:btih:...'
+aria2-next '<ed2k-file-link>'
+aria2-next --enable-rpc --rpc-listen-port=6800
+aria2-next --help=#all
+```
 
 ---
 

@@ -5,7 +5,7 @@ tags:
   - material
   - list
 created: 2024-08-10 03:06:48
-modified: 2026-11-03 10:31:29
+modified: 2026-11-29 02:04:27
 ---
 
 # Linux 资料清单
@@ -97,6 +97,12 @@ modified: 2026-11-03 10:31:29
 * [shell命令：wget下载文件 - xuejianbest - 博客园](https://www.cnblogs.com/xuejianbest/p/10285218.html)
 * [linux wget指定下载目录和重命名 - brady-wang - 博客园](https://www.cnblogs.com/brady-wang/p/12812458.html)
 * [使用wget或者curl下载github release文件 \| 小张哥blog](https://xiaomozhang.github.io/2020/02/14/cmd-download-file/#!)
+
+### aria2
+
+#### aria2-next
+
+* [aria2 下一代？Aria2 Next 原生支持 .m3u8、电驴下载 - 小众软件](https://www.appinn.com/aria2-next/)
 
 ## appimage
 

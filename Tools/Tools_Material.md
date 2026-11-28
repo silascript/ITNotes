@@ -5,10 +5,20 @@ tags:
   - material
   - list
 created: 2026-05-07 04:41:14
-modified: 2026-05-07 11:33:14
+modified: 2026-11-29 02:20:28
 ---
 
 # 工具资料清单
+
+---
+
+## 下载软件
+
+### Motrix
+
+#### Rayburst
+
+* [速度贼快！炸裂体积缩小75%！新一代磁力下载神器Motrix Next，已获5.1K Star，用过都说好！-腾讯云开发者社区-腾讯云](https://cloud.tencent.com/developer/article/2712115)
 
 ---
 

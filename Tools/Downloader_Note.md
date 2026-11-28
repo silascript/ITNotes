@@ -6,8 +6,9 @@ tags:
   - downloader
   - aria2
   - motrix
+  - rayburst
 created: 2026-05-14 19:50:19
-modified: 2026-11-27 10:55:46
+modified: 2026-11-29 02:27:49
 ---
 
 # 下载器笔记
@@ -31,7 +32,9 @@ modified: 2026-11-27 10:55:46
 
 [Motrix-Next](https://github.com/AnInsomniacy/motrix-next) 可以看成是 [Motrix](#Motrix) 的升级版。
 
-Motrix Next 把底层框架换成 [Tauri 2](https://v2.tauri.app)，体积缩减明显。
+Motrix Next 使用 [aria2-next](../Linux/Linux_Note.md#linux_network_command_downloader_aria2next) 作为下载引擎。
+
+Motrix Next 并且将底层框架换成 [Tauri 2](https://v2.tauri.app)，体积缩减明显。
 
 ![Motrix Next screenshot](https://github.com/AnInsomniacy/motrix-next/raw/main/docs/media/screenshot-dark.png)
 

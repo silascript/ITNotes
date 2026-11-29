@@ -5,7 +5,7 @@ tags:
   - collection
   - map
 created: 2026-07-20 20:53:28
-modified: 2026-11-29 20:15:10
+modified: 2026-11-30 02:12:19
 ---
 
 # Java 集合框架笔记
@@ -24,17 +24,16 @@ modified: 2026-11-29 20:15:10
 > 
 > 以下类图基于 [JDK21](Java_Note.md#JDK21) 版本。
 
-[Collection](#Collection) 接口体系：
-
 ```mermaid
 classDiagram
 
+%% Collection 接口体系：
 
 	class Iterable{
 		<<interface>>
-		default void forEach(Consumer<? super T> action)
-		Interator<T> inerator()
-		default Spliterator<T> spliterator()
+		+ forEach(Consumer<? super T> action) void <<default>>
+		+ inerator() Interator<T>
+		+ spliterator() Spliterator<T> <<default>>
 	}
 
 	class Collection~E~{
@@ -219,13 +218,8 @@ classDiagram
 	SequencedSet <|.. LinkedHashSet
 
 
-```
+%% Map 接口体系：
 
-[Map](#Map) 接口体系：
-
-```mermaid
-
-classDiagram
 
 	class Map{
 		<<interface>>
@@ -261,7 +255,7 @@ classDiagram
 		
 	}
 
-
+	Collection <.. Map
 	Map <|.. AbstractMap
 	AbstractMap <|.. HashMap
 
@@ -270,6 +264,8 @@ classDiagram
 ---
 
 ## Iterable
+
+[Collection](#Collection) 接口的所有子接口或子类，均继承或实现的 `Iterable` 接口。所以 `Collection` 接口所有接口及类，本身自带「可遍历性」。
 
 ## Collection
 
@@ -334,6 +330,20 @@ Java 9 开始引入的 `List.of(...)` 提供了 **0 到 10 个固定参数**的�
 * 元素不重复
 
 ## Map
+
+`Map` 集合是以 Key-Value「键值对」作为存储元素实现的哈希结构。
+
+Key 按某种哈希函数计算后是唯一的，Value 则是可以重复的。
+
+`Map` 指向 [Collection](#Collection) 的箭头，表明这两接口存在是依赖关系，其实就是 `Map` 接口的三种视图用到了 `Collection` 接口的类型。
+
+### Map 视图
+
+`Map` 类提供 3 种 [Collection](#Collection) 视图：
+
+1. `keySet()`：查看所有的 key
+2. `values()`：查看所有的 Value
+3. `entrySet()`：查看所有的键值对
 
 ---
 

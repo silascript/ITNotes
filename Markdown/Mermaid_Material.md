@@ -6,7 +6,7 @@ tags:
   - material
   - list
 created: 2026-06-06 19:36:42
-modified: 2026-06-06 19:38:40
+modified: 2026-11-30 01:48:02
 ---
 
 # Mermaid 资料清单
@@ -15,6 +15,7 @@ modified: 2026-06-06 19:38:40
 
 * [小书匠语法说明之mermaid](https://soft.xiaoshujiang.com/docs/grammar/feature/mermaid/#e7b1bbe59bbe_36)
 * [Mermaid之类图(classDiagram) \| PasseRR's Blog](https://www.xiehai.zone/2021-12-11-mermaid-class-diagram.html)
+* [Mermaid - 類別圖(Class Diagram) \| Bosh 的技術探索筆記](https://notes.boshkuo.com/docs/DevTools/Mermaid/class-diagram)
 
 ---
 

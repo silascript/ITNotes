@@ -5,7 +5,7 @@ tags:
   - collection
   - map
 created: 2026-07-20 20:53:28
-modified: 2026-11-29 19:26:34
+modified: 2026-11-29 20:15:10
 ---
 
 # Java 集合框架笔记
@@ -16,9 +16,15 @@ modified: 2026-11-29 19:26:34
 
 [Java](Java_Note.md) 集合相关的接口和类，是放在 `java.base` 这个「模块」（module）中 `java.util` 包（Package）下。
 
+集合框架主要分两大块：[Collection](#Collection) 和 [Map](#Map)。
+
+### 集合的类图
+
 > [!tip] 
 > 
-> 此类图基于 [JDK21](Java_Note.md#JDK21) 版本。
+> 以下类图基于 [JDK21](Java_Note.md#JDK21) 版本。
+
+[Collection](#Collection) 接口体系：
 
 ```mermaid
 classDiagram
@@ -48,19 +54,7 @@ classDiagram
 		
 	}
 
-	class Map{
-		<<interface>>
-		V put(K key,V value)
-		void putAll(Map<? extends K,? extends V> m)
-		V get(Object key)
-		default V getOrDefault(Object key, V defaultValue)
-		V remove(Object key)
-		default boolean remove(Object key, Object value)
-		default void forEach(BiConsumer<? super K, ? super V> action)
-		boolean isEmpty()
-		int size()
-		Collection<V> values()
-	}
+	
 
 
 	class SequencedCollection~E~{
@@ -104,13 +98,41 @@ classDiagram
 
 	class Set~E~{
 		<<interface>>
+		boolean add(E e)
+		boolean addAll(Collection<? extends E> c)
+		boolean contains(Object o)
+		boolean containsAll(Collection<?> c)
+		static <E> Set<E> copyOf(Collection<? extends E> coll)
+		int hashCode()
+		boolean isEmpty()
+		Iterator<E> iterator()
+		static <E> Set<E> of()
+		static <E> Set<E> of(E e1)
+		static <E> Set<E> of(E... elements)
+		static <E> Set<E> of(E e1, E e2)
+		static <E> Set<E> of(E e1, E e2, E e3)
+		static <E> Set<E> of(E e1, E e2, E e3, E e4)
+		static <E> Set<E> of(E e1, E e2, E e3, E e4, E e5)
+		static <E> Set<E> of(E e1, E e2, E e3, E e4, E e5, E e6)
+		static <E> Set<E> of(E e1, E e2, E e3, E e4, E e5, E e6, E e7)
+		static <E> Set<E> of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8)
+		static <E> Set<E> of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9)
+		static <E> Set<E> of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9, E e10)
+		boolean remove(Object o)
+		boolean removeAll(Collection<?> c)
+		int size()
+		default Spliterator<E> spliterator()
+		Object[] toArray()
+		<T> T[] toArray(T[] a)
 	}
 	
 	class SequencedSet~E~{
 		<<interface>>
+		SequencedSet<E> reversed()
 	}
 
 	class AbstractCollection~E~{
+		<<abstract>>
 		boolean add(E e)
 		boolean addAll(Collection<? extends E> c)
 		boolean contains(Object o)
@@ -156,16 +178,71 @@ classDiagram
 	}
 	
 	class AbstractSet{
+		<<abstract>>
 		boolean equals(Object o)
 		int hashCode()
 		boolean removeAll(Collection<?> c)
 	}
 	
-	class HashSet{
+	class HashSet~E~{
+		
+	}
+	
+	class LinkedHashSet~E~{
+		void addFirst(E e)
+		void addLast(E e)
+		E getFirst()
+		E getLast()
+		E removeFirst()
+		E removeLast()
+		static <T> LinkedHashSet newLinkedHashSet(int numElements)
+		SequencedSet<E> reversed()
 		
 	}
 
+	
+
+	Iterable <|-- Collection
+	Collection <|-- SequencedCollection
+	SequencedCollection <|-- List
+	List <|.. ArrayList
+	List <|.. LinkedList
+	Collection <|-- Set
+	Set <|-- SequencedSet
+	SequencedCollection <|-- SequencedSet
+	Set <|.. AbstractSet
+	Collection <|.. AbstractCollection
+	AbstractCollection <|-- AbstractSet
+	AbstractSet <|-- HashSet
+	Set <|.. HashSet
+	HashSet <|-- LinkedHashSet
+	SequencedSet <|.. LinkedHashSet
+
+
+```
+
+[Map](#Map) 接口体系：
+
+```mermaid
+
+classDiagram
+
+	class Map{
+		<<interface>>
+		V put(K key,V value)
+		void putAll(Map<? extends K,? extends V> m)
+		V get(Object key)
+		default V getOrDefault(Object key, V defaultValue)
+		V remove(Object key)
+		default boolean remove(Object key, Object value)
+		default void forEach(BiConsumer<? super K, ? super V> action)
+		boolean isEmpty()
+		int size()
+		Collection<V> values()
+	}
+
 	class AbstractMap{
+		<<abstract>>
 		boolean containsKey(Object key)
 		boolean containsValue(Object value)
 		V get(Object key)
@@ -184,24 +261,13 @@ classDiagram
 		
 	}
 
-	Iterable <|-- Collection
-	Collection <|-- SequencedCollection
-	SequencedCollection <|-- List
-	List <|.. ArrayList
-	List <|.. LinkedList
-	Collection <|-- Set
-	Iterable <|-- Set
-	Set <|-- SequencedSet
-	SequencedCollection <|-- SequencedSet
-	Set <|.. AbstractSet
-	Collection <|.. AbstractCollection
-	AbstractCollection <|-- AbstractSet
-	Set <|.. HashSet
 
 	Map <|.. AbstractMap
 	AbstractMap <|.. HashMap
 
 ```
+
+---
 
 ## Iterable
 

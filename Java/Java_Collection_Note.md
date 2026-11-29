@@ -5,7 +5,7 @@ tags:
   - collection
   - map
 created: 2026-07-20 20:53:28
-modified: 2026-11-28 21:30:09
+modified: 2026-11-29 19:26:34
 ---
 
 # Java 集合框架笔记
@@ -15,6 +15,10 @@ modified: 2026-11-28 21:30:09
 ## 简介
 
 [Java](Java_Note.md) 集合相关的接口和类，是放在 `java.base` 这个「模块」（module）中 `java.util` 包（Package）下。
+
+> [!tip] 
+> 
+> 此类图基于 [JDK21](Java_Note.md#JDK21) 版本。
 
 ```mermaid
 classDiagram
@@ -59,7 +63,7 @@ classDiagram
 	}
 
 
-	class SequencedCollection{
+	class SequencedCollection~E~{
 		<<interface>>
 		default void addFirst(E e)
 		default void addLast(E e)
@@ -98,9 +102,27 @@ classDiagram
 		static <E> List<E> of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9, E e10)
 	}
 
-	class Set{
+	class Set~E~{
 		<<interface>>
 	}
+	
+	class SequencedSet~E~{
+		<<interface>>
+	}
+
+	class AbstractCollection~E~{
+		boolean add(E e)
+		boolean addAll(Collection<? extends E> c)
+		boolean contains(Object o)
+		boolean containsAll(Collection<?> c)
+		boolean isEmpty()
+		abstract Iterator<E> iteratork()
+		boolean remove(Object o)
+		boolean removeAll(Collection<?> c)
+		Object[] toArray()
+		<T> T[] toArray(T[] a)
+	}
+
 
 	class ArrayList~E~{
 	
@@ -132,7 +154,13 @@ classDiagram
 	class LinkedList{
 		
 	}
-
+	
+	class AbstractSet{
+		boolean equals(Object o)
+		int hashCode()
+		boolean removeAll(Collection<?> c)
+	}
+	
 	class HashSet{
 		
 	}
@@ -157,14 +185,17 @@ classDiagram
 	}
 
 	Iterable <|-- Collection
-
-	Collection <|-- List
-	Iterable <|-- List
+	Collection <|-- SequencedCollection
 	SequencedCollection <|-- List
 	List <|.. ArrayList
 	List <|.. LinkedList
 	Collection <|-- Set
 	Iterable <|-- Set
+	Set <|-- SequencedSet
+	SequencedCollection <|-- SequencedSet
+	Set <|.. AbstractSet
+	Collection <|.. AbstractCollection
+	AbstractCollection <|-- AbstractSet
 	Set <|.. HashSet
 
 	Map <|.. AbstractMap
@@ -172,13 +203,23 @@ classDiagram
 
 ```
 
+## Iterable
+
 ## Collection
 
-`Collection` 接口是 `Iterable` 接口的子接口，也就是意味着 `Collection` 接口及其「子孙」接口都拥有「迭代」能力。
+`Collection` 接口是 [Iterable](#Iterable) 接口的子接口，也就是意味着 `Collection` 接口及其「子孙」接口都拥有「迭代」能力。
+
+## SequencedCollection
+
+`SequencedCollection` 是在 [JDK21](Java_Note.md#JDK21) 新添加的接口。此接口主要多了一堆的 [默认方法](Java_Note.md#默认方法)。
 
 ## List
 
 `List` 接口继承自 [Collection](#Collection) 接口，用于定义以列表形式存储的集合。
+
+> [!info] 
+> 
+> 从 [JDK21](Java_Note.md#JDK21) 版本开始， `List` 接口并不直接继承自 [Collection](#Collection) 接口，而是直接继承了 [SequencedCollection](#SequencedCollection) 接口。
 
 List 集合特点：
 
@@ -197,11 +238,17 @@ List 集合特点：
 * `getFirst()`：返回 List 中第一个元素，这是 [JDK21](Java_Note.md#JDK21) 新加的
 * `getLast()`：返回 List 中最后一个元素，这是 [JDK21](Java_Note.md#JDK21) 新加的
 
+`List` 接口有两个最常用的实现类：[ArrayList](#ArrayList) 和 [LinkedList](#LinkedList)。
+
 ### of 方法
 
 Java 9 开始引入的 `List.of(...)` 提供了 **0 到 10 个固定参数**的重载方法，外加一个**可变参数**重载 `List.of(E... elements)`。
 
 `List.of(...)` 返回的是不可变集合，且不允许 `null` 元素，传入 `null` 会直接抛出 `NullPointerException`。
+
+### ArrayList
+
+### LinkedList
 
 ## Set
 

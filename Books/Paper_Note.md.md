@@ -89,6 +89,6 @@ modified: 2026-09-17 10:42:17
 
 ## 相关笔记
 
-* [纸张资料清单](Pater_Material.md)
+* [纸张资料清单](Paper_Material.md)
 * [书籍笔记](Book_Note.md)
 

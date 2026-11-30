@@ -5,7 +5,7 @@ tags:
   - collection
   - map
 created: 2026-07-20 20:53:28
-modified: 2026-11-30 13:04:04
+modified: 2026-11-30 18:46:11
 ---
 
 # Java 集合框架笔记
@@ -64,13 +64,13 @@ classDiagram
 
 	class SequencedCollection~E~{
 		<<interface>>
-		default void addFirst(E e)
-		default void addLast(E e)
-		default E getFirst()
-		default E getLast()
-		default E removeFirst()
-		default E removeLast()
-		SequencedCollection<E> reversed()	
+		 + addFirst(E e) void <<default>>
+		 + addLast(E e) void <<default>>
+		 + getFirst() E <<default>>
+		 + getLast() E <<default>>
+		 + removeFirst() E <<default>>
+		 + removeLast() E <<default>>
+		 + reversed() SequencedCollection~E~
 	}
 
 	class List~E~{
@@ -107,28 +107,44 @@ classDiagram
 		+ addAll(Collection<? extends E> c) boolean
 		+ contains(Object o) boolean
 		+ containsAll(Collection<?> c) boolean
-		+ copyOf(Collection<? extends E> coll)$ Set<E>
+		+ copyOf(Collection<? extends E> coll)$ Set~E~
 		+ hashCode() int
 		+ isEmpty() boolean
-		+ iterator() Iterator<E>
-		of()$ Set<E>
-		of(E e1)$ Set<E>
-		of(E... elements)$ Set<E>
-		of(E e1, E e2) $ Set<E>
-		of(E e1, E e2, E e3)$ Set<E>
-		of(E e1, E e2, E e3, E e4)$ Set<E>
-		of(E e1, E e2, E e3, E e4, E e5)$ Set<E>
-		of(E e1, E e2, E e3, E e4, E e5, E e6)$ Set<E>
-		of(E e1, E e2, E e3, E e4, E e5, E e6, E e7)$ Set<E>
-		of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8)$ Set<E>
-		of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9)$ Set<E>
-		of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9, E e10)$ Set<E>
+		+ iterator() Iterator~E~
+		+ of()$ Set~E~
+		+ of(E e1)$ Set~E~
+		+ of(E... elements)$ Set~E~
+		+ of(E e1, E e2) $ Set~E~
+		+ of(E e1, E e2, E e3)$ Set~E~
+		+ of(E e1, E e2, E e3, E e4)$ Set~E~
+		+ of(E e1, E e2, E e3, E e4, E e5)$ Set~E~
+		+ of(E e1, E e2, E e3, E e4, E e5, E e6)$ Set~E~
+		+ of(E e1, E e2, E e3, E e4, E e5, E e6, E e7)$ Set~E~
+		+ of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8)$ Set~E~
+		+ of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9)$ Set~E~
+		+ of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9, E e10)$ Set~E~
 		+ remove(Object o) boolean
 		+ removeAll(Collection<?> c) boolean
 		+ size() int
-		+ spliterator() Spliterator<E> <<default>>
+		+ spliterator() Spliterator~E~ <<default>>
 		+ toArray() Object[]
 		+ toArray(T[] a) T[]
+	}
+	
+	
+	class Queue~E~{
+		<<interface>>
+		+ add(E e) boolean
+		+ element() E
+		+ offer(E e) boolean
+		+ peek() E
+		+ poll() E
+		+ remove() E
+	}
+	
+	class Deque~E~{
+		<<interface>>
+		
 	}
 	
 	class SequencedSet~E~{
@@ -148,6 +164,14 @@ classDiagram
 		boolean removeAll(Collection<?> c)
 		Object[] toArray()
 		<T> T[] toArray(T[] a)
+	}
+	
+	class AbstractList~E~{
+		<<abstract>>
+	}
+	
+	class AbstractSequentialList~E~{
+		<<abstract>>
 	}
 
 
@@ -178,7 +202,7 @@ classDiagram
 		boolean isEmpty()
 	}
 
-	class LinkedList{
+	class LinkedList~E~{
 		
 	}
 	
@@ -210,11 +234,19 @@ classDiagram
 	Iterable <|-- Collection
 	Collection <|-- SequencedCollection
 	SequencedCollection <|-- List
-	List <|.. ArrayList
-	List <|.. LinkedList
 	Collection <|-- Set
+	Collection <|-- Queue
+	Queue <|-- Deque
+	SequencedCollection <|-- Deque
 	Set <|-- SequencedSet
 	SequencedCollection <|-- SequencedSet
+	AbstractCollection <|-- AbstractList
+	AbstractList <|-- AbstractSequentialList
+	List <|.. AbstractList
+	List <|.. ArrayList
+	AbstractSequentialList <|-- LinkedList
+	List <|.. LinkedList
+	Deque <|.. LinkedList
 	Set <|.. AbstractSet
 	Collection <|.. AbstractCollection
 	AbstractCollection <|-- AbstractSet
@@ -348,6 +380,14 @@ Java 9 开始引入的 `List.of(...)` 提供了 **0 到 10 个固定参数**的�
 
 * 无序
 * 元素不重复
+
+## Queue
+
+`Queue` 是 [Collection](#Collection) 接口的子接口，它提供了一种「先进先出」的操作方式，只允许在队列的前端进行删除操作，队列后端进行插入操作。
+
+### Deque
+
+`Deque` 其中一个实现类就是 [LinkedList](#LinkedList)。
 
 ## Map
 

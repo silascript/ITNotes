@@ -5,7 +5,7 @@ tags:
   - collection
   - map
 created: 2026-07-20 20:53:28
-modified: 2026-11-30 12:14:18
+modified: 2026-11-30 13:04:04
 ---
 
 # Java 集合框架笔记
@@ -103,32 +103,32 @@ classDiagram
 
 	class Set~E~{
 		<<interface>>
-		boolean add(E e)
-		boolean addAll(Collection<? extends E> c)
-		boolean contains(Object o)
-		boolean containsAll(Collection<?> c)
-		static <E> Set<E> copyOf(Collection<? extends E> coll)
-		int hashCode()
-		boolean isEmpty()
-		Iterator<E> iterator()
-		static <E> Set<E> of()
-		static <E> Set<E> of(E e1)
-		static <E> Set<E> of(E... elements)
-		static <E> Set<E> of(E e1, E e2)
-		static <E> Set<E> of(E e1, E e2, E e3)
-		static <E> Set<E> of(E e1, E e2, E e3, E e4)
-		static <E> Set<E> of(E e1, E e2, E e3, E e4, E e5)
-		static <E> Set<E> of(E e1, E e2, E e3, E e4, E e5, E e6)
-		static <E> Set<E> of(E e1, E e2, E e3, E e4, E e5, E e6, E e7)
-		static <E> Set<E> of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8)
-		static <E> Set<E> of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9)
-		static <E> Set<E> of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9, E e10)
-		boolean remove(Object o)
-		boolean removeAll(Collection<?> c)
-		int size()
-		default Spliterator<E> spliterator()
-		Object[] toArray()
-		<T> T[] toArray(T[] a)
+		+ add(E e) boolean
+		+ addAll(Collection<? extends E> c) boolean
+		+ contains(Object o) boolean
+		+ containsAll(Collection<?> c) boolean
+		+ copyOf(Collection<? extends E> coll)$ Set<E>
+		+ hashCode() int
+		+ isEmpty() boolean
+		+ iterator() Iterator<E>
+		of()$ Set<E>
+		of(E e1)$ Set<E>
+		of(E... elements)$ Set<E>
+		of(E e1, E e2) $ Set<E>
+		of(E e1, E e2, E e3)$ Set<E>
+		of(E e1, E e2, E e3, E e4)$ Set<E>
+		of(E e1, E e2, E e3, E e4, E e5)$ Set<E>
+		of(E e1, E e2, E e3, E e4, E e5, E e6)$ Set<E>
+		of(E e1, E e2, E e3, E e4, E e5, E e6, E e7)$ Set<E>
+		of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8)$ Set<E>
+		of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9)$ Set<E>
+		of(E e1, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9, E e10)$ Set<E>
+		+ remove(Object o) boolean
+		+ removeAll(Collection<?> c) boolean
+		+ size() int
+		+ spliterator() Spliterator<E> <<default>>
+		+ toArray() Object[]
+		+ toArray(T[] a) T[]
 	}
 	
 	class SequencedSet~E~{
@@ -238,7 +238,18 @@ classDiagram
 		+ forEach(BiConsumer<? super K, ? super V> action) void <<default>>
 		+ isEmpty() boolean
 		+ size() int
-		+ values() Collection<V>
+		+ values() Collection~V~
+		+ of()$ Map~K,V~
+		+ of(K k1,V v1)$ Map~K,V~
+		+ of(K k1,V v1, K k2, V v2)$ Map~K,V~
+		+ of(K k1,V v1, K k2, V v2, K k3, V v3)$ Map~K,V~
+		+ of(K k1,V v1, K k2, V v2, K k3, V v3, K k4, V v4)$ Map~K,V~
+		+ of(K k1,V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5)$ Map~K,V~
+		+ of(K k1,V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6)$ Map~K,V~
+		+ of(K k1,V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7)$ Map~K,V~
+		+ of(K k1,V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8)$ Map~K,V~
+		+ of(K k1,V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8, K k9, V v9)$ Map~K,V~
+		+ of(K k1,V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8, K k9, V v9, K k10, V v10)$ Map~K,V~
 	}
 
 	class AbstractMap{
@@ -253,7 +264,6 @@ classDiagram
 		void putAll(Map<? extends K,? extends V> m)
 		V remove(Object key)
 		int size()
-		
 		
 	}
 
@@ -361,5 +371,6 @@ Key 按某种哈希函数计算后是唯一的，Value 则是可以重复的。
 
 * [Java 笔记](Java_Note.md)
 * [Java 基础语法笔记](Java_Base_Note.md)
+* [Java 泛型笔记](Java_Generics_Note.md)
 * [Java 资料清单](Java_Material.md)
 * [Java 视频清单](Java_Videos.md)

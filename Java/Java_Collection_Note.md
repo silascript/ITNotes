@@ -5,7 +5,7 @@ tags:
   - collection
   - map
 created: 2026-07-20 20:53:28
-modified: 2026-11-30 02:12:19
+modified: 2026-11-30 12:14:18
 ---
 
 # Java 集合框架笔记
@@ -27,7 +27,17 @@ modified: 2026-11-30 02:12:19
 ```mermaid
 classDiagram
 
+%%%	direction LR
+
 %% Collection 接口体系：
+
+	class Iterator~E~{
+		<<interface>>
+		+ forEachRemaining(Consumer<? super E> action) void <<default>>
+		+ hasNext() boolean
+		+ next() E
+		+ remove() void <<default>>
+	}
 
 	class Iterable{
 		<<interface>>
@@ -38,23 +48,19 @@ classDiagram
 
 	class Collection~E~{
 		<<interface>>
-		boolean add(E e)
-		boolean addAll(Collection<? extends E> c)
-		void clear()
-		boolean contains(Object o)
-		boolean containsAll(Collection<?> c)
-		boolean isEmpty()
-		boolean remove(Object o)
-		boolean removeAll(Collection<?> c)
-		default boolean removeIf(Predicate<? super E> filter)
-		int size()
-		Object[] toArray()
-		<T> T[] toArray(T[] a)
-		
+		+ add(E e) boolean
+		+ addAll(Collection<? extends E> c) boolean
+		+ clear() void
+		+ contains(Object o) boolean
+		+ containsAll(Collection<?> c) boolean
+		+ isEmpty() boolean
+		+ remove(Object o) boolean
+		+ removeAll(Collection<?> c) boolean
+		+ removeIf(Predicate<? super E> filter) boolean <<default>>
+		+ size() int
+		+ toArray() Object[]
+		+ toArray(T[] a) <T> T[]
 	}
-
-	
-
 
 	class SequencedCollection~E~{
 		<<interface>>
@@ -200,7 +206,7 @@ classDiagram
 	}
 
 	
-
+	Iterator <.. Iterable
 	Iterable <|-- Collection
 	Collection <|-- SequencedCollection
 	SequencedCollection <|-- List
@@ -221,18 +227,18 @@ classDiagram
 %% Map 接口体系：
 
 
-	class Map{
+	class Map~K,V~{
 		<<interface>>
-		V put(K key,V value)
-		void putAll(Map<? extends K,? extends V> m)
-		V get(Object key)
-		default V getOrDefault(Object key, V defaultValue)
-		V remove(Object key)
-		default boolean remove(Object key, Object value)
-		default void forEach(BiConsumer<? super K, ? super V> action)
-		boolean isEmpty()
-		int size()
-		Collection<V> values()
+		+ put(K key,V value) V
+		+ putAll(Map<? extends K,? extends V> m) void
+		+ get(Object key) V
+		+ getOrDefault(Object key, V defaultValue) V <<default>>
+		+ remove(Object key) V
+		+ remove(Object key, Object value) boolean <<default>>
+		+ forEach(BiConsumer<? super K, ? super V> action) void <<default>>
+		+ isEmpty() boolean
+		+ size() int
+		+ values() Collection<V>
 	}
 
 	class AbstractMap{
@@ -269,7 +275,11 @@ classDiagram
 
 ## Collection
 
-`Collection` 接口是 [Iterable](#Iterable) 接口的子接口，也就是意味着 `Collection` 接口及其「子孙」接口都拥有「迭代」能力。
+`Collection` 接口在 JDK 1.2 时，只是一个独立的接口，但到了 [JDK5](Java_Note.md#JDK5) 后，变成了 [Iterable](#Iterable) 接口的子接口。
+
+> [!info] 
+> 
+> 因为 `Collection` 接口是 [Iterable](#Iterable) 接口的子接口，也就是意味着 `Collection` 接口及其「子孙」接口都拥有「迭代」能力。
 
 ## SequencedCollection
 

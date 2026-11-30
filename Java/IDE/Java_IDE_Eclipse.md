@@ -5,7 +5,7 @@ tags:
   - ide
   - eclipse
 created: 2025-02-23 21:17:37
-modified: 2026-09-13 12:58:04
+modified: 2026-11-30 12:23:59
 ---
 
 # Eclipse 笔记
@@ -203,21 +203,23 @@ Eclipse 基础的字体和基本的颜色设置基本集中在「General」- 「
 
 `Ctrl+1`：快速修复，对于未导包的类处理时非常有用，它可以快速导入所有依赖项。
 
-`Ctrl+Shift+数字区的/`：折叠所有注释及代码
+`Ctrl+Shift+数字区的 /`：折叠所有注释及代码
+
+`Ctrl+Shift+数字区的 *`：展开所有注释及代码
 
 ##### getter 和 setter 生成
 
-2. `Shift+Alt+S`，呼出「Source」菜单 如果装了 [Vrapper](#Vrapper) 插件并装了 [Java extensions](#^491eb0) 子扩展，那就可以使用 `gm` 快捷键呼出「Source」菜单。
-3. 按 `r`，呼出 getter 和 setter 配置菜单
-4. 选择要生成 getter 和 setter 的属性，全选： `Alt+A`；取消所有： `Alt+D`；选择所有的 getter：`Alt+G`；选择所有 setter：`Alt+L`。
-5. 回车或 `Alt+R`（如果 `Generate` 按钮失去焦点，就按 `Alt+R`）生成 getter 和 setter 。
+1. `Shift+Alt+S`，呼出「Source」菜单 如果装了 [Vrapper](#Vrapper) 插件并装了 [Java extensions](#^491eb0) 子扩展，那就可以使用 `gm` 快捷键呼出「Source」菜单。
+2. 按 `r`，呼出 getter 和 setter 配置菜单
+3. 选择要生成 getter 和 setter 的属性，全选： `Alt+A`；取消所有： `Alt+D`；选择所有的 getter：`Alt+G`；选择所有 setter：`Alt+L`。
+4. 回车或 `Alt+R`（如果 `Generate` 按钮失去焦点，就按 `Alt+R`）生成 getter 和 setter 。
 
 ##### 生成构造方法
 
-6. `Shift+Alt+S`，呼出「Source」菜单，跟 [getter 和 setter 生成](#getter%20和%20setter%20生成) 完全一样
-7. 按 `o`，呼出构造方法配置菜单
-8. 选择构造方法所需的属性，如果全选就 `Alt+A`，取消所有选择就按 `Alt+D`
-9. 回车或 `Alt+G`（如果 `Generate` 按钮失去焦点，就按 `Alt+G`）确认生成构造方法
+1. `Shift+Alt+S`，呼出「Source」菜单，跟 [getter 和 setter 生成](#getter%20和%20setter%20生成) 完全一样
+2. 按 `o`，呼出构造方法配置菜单
+3. 选择构造方法所需的属性，如果全选就 `Alt+A`，取消所有选择就按 `Alt+D`
+4. 回车或 `Alt+G`（如果 `Generate` 按钮失去焦点，就按 `Alt+G`）确认生成构造方法
 
 ---
 
@@ -392,7 +394,7 @@ HeapStatus {
 
 #### Eclipse-Themes
 
-[eclipse-themes](https://github.com/ahatem/eclipse-themes-plugin)是 [Eclipse Color Themes](https://eclipse-color-themes.vercel.app/) 官方插件。
+[eclipse-themes](https://github.com/ahatem/eclipse-themes-plugin) 是 [Eclipse Color Themes](https://eclipse-color-themes.vercel.app/) 官方插件。
 
 此插件可以通过插件市场安装，也可以在「Install  New Software」里自行添加 [https://ahatem.github.io/eclipse-themes-plugin](https://ahatem.github.io/eclipse-themes-plugin) 这个 URL 来安装。
 

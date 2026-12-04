@@ -5,7 +5,7 @@ tags:
   - collection
   - map
 created: 2026-07-20 20:53:28
-modified: 2026-11-30 18:46:11
+modified: 2026-11-30 21:25:48
 ---
 
 # Java 集合框架笔记
@@ -33,7 +33,7 @@ classDiagram
 
 	class Iterator~E~{
 		<<interface>>
-		+ forEachRemaining(Consumer<? super E> action) void <<default>>
+		+ forEachRemaining(Consumer~? super E~ action) void <<default>>
 		+ hasNext() boolean
 		+ next() E
 		+ remove() void <<default>>
@@ -41,9 +41,9 @@ classDiagram
 
 	class Iterable{
 		<<interface>>
-		+ forEach(Consumer<? super T> action) void <<default>>
-		+ inerator() Interator<T>
-		+ spliterator() Spliterator<T> <<default>>
+		+ forEach(Consumer~? super T~ action) void <<default>>
+		+ inerator() Interator~T~
+		+ spliterator() Spliterator~T~ <<default>>
 	}
 
 	class Collection~E~{
@@ -356,13 +356,21 @@ List 集合特点：
 
 ### of 方法
 
-Java 9 开始引入的 `List.of(...)` 提供了 **0 到 10 个固定参数**的重载方法，外加一个**可变参数**重载 `List.of(E... elements)`。
+JDK 9 开始引入的 `List.of(...)` 一系列的静态方法，其系列方法提供了 **0 到 10 个固定参数**的重载方法，外加一个**可变参数**重载 `List.of(E... elements)`。
 
-`List.of(...)` 返回的是不可变集合，且不允许 `null` 元素，传入 `null` 会直接抛出 `NullPointerException`。
+`List.of(...)` 是将指定的元素转为 `List` 集合，但其集合是**不可变**的，并且不允许 `null` 元素，传入 `null` 会直接抛出 `NullPointerException`。
+
+> [!tip] 
+> 
+> `of` 方法生成的集合，如果要做添加或其他修改操作，会 `throw` 出 `UnsupportedOperationException` （`uoe`）异常。
 
 ### ArrayList
 
 ### LinkedList
+
+`LinkedList` 同时实现了 [List](#List) 接口及 [Deque](#Deque) 接口。`LinkedList` 就是「宣统皇帝」溥仪，「兼姚两房」哈哈！
+
+---
 
 ## Set
 
@@ -381,13 +389,23 @@ Java 9 开始引入的 `List.of(...)` 提供了 **0 到 10 个固定参数**的�
 * 无序
 * 元素不重复
 
+---
+
 ## Queue
 
-`Queue` 是 [Collection](#Collection) 接口的子接口，它提供了一种「先进先出」的操作方式，只允许在队列的前端进行删除操作，队列后端进行插入操作。
+`Queue` 是 [Collection](#Collection) 接口的子接口，它提供了一种「**先进先出**」的操作方式，只允许在队列的前端进行删除操作，队列后端进行插入操作。
 
 ### Deque
 
-`Deque` 其中一个实现类就是 [LinkedList](#LinkedList)。
+`Deque` 是 [JDK6](Java_Note.md#JDK6) 开始新加入的接口。
+
+`Deque` 的其中一个实现类是： [LinkedList](#LinkedList)。
+
+> [!tip] 
+> 
+> deque 发音：['dek] ，是 「double-ended Queue」，即「双向队列」 的缩写。
+
+---
 
 ## Map
 

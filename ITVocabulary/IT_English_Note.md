@@ -6,7 +6,7 @@ tags:
   - vocabulary
   - word
 created: 2023-08-18 19:44:52
-modified: 2025-08-10 12:38:58
+modified: 2026-11-30 19:51:34
 ---
 
 # IT 英文词汇
@@ -83,7 +83,8 @@ modified: 2025-08-10 12:38:58
 ## 数据结构相关
 
 * array： [ə'reɪ] 数组
-* queue：[kjuː] 队列
+* double-ended：[ˈdʌbl ˈendɪd] 双头的; 双面的
+* queue：[kjuː] 队列；发音同字母「Q」一样
 * deque：['dek] double-ended queue 双向队列
 
 ---

@@ -9,7 +9,7 @@ tags:
   - jdk
   - list
 created: 2024-08-28 23:40:22
-modified: 2026-11-27 20:50:41
+modified: 2026-12-06 02:07:29
 ---
 
 # Java 资料清单
@@ -21,10 +21,12 @@ modified: 2026-11-27 20:50:41
 * [JDK 集合](https://www.injdk.cn/)
 * [Java中有那么多JDK，应该选择哪一个呢？](https://www.bilibili.com/video/BV1wp421X7hu)
 * [如何选择合适的 Java 版本？ - Azul \| Better Java Performance, Superior Java Support](https://www.azul.com/zh-hans/blog/which-java-version-should-you-use/)
+* [主流JDK版本支持时间](https://zhuanlan.zhihu.com/p/1985749029993324852)
 
 ### 版本新特性
 
 * [Java 20 新特性概览 \| JavaGuide](https://javaguide.cn/java/new-features/java20.html#jep-436-%E8%99%9A%E6%8B%9F%E7%BA%BF%E7%A8%8B-%E7%AC%AC%E4%BA%8C%E6%AC%A1%E9%A2%84%E8%A7%88)
+* [Java LTS 版本比較｜Java 8 到 25 的功能差異與升級選擇 - KodeLab](https://klab.tw/2026/04/java-lts-evolution/)
 
 ### 历史
 

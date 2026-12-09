@@ -6,7 +6,7 @@ tags:
   - PL
   - base
 created: 2024-01-19 17:01:19
-modified: 2024-07-13 11:24:13
+modified: 2026-12-05 22:35:52
 ---
 # Java IO 笔记
 
@@ -48,6 +48,17 @@ java 传统 io 使用的是 [BIO](#BIO) 模型。
 
 ```mermaid
 classDiagram
+
+	class AutoCloseable{
+		<<interface>>
+		+ close() void
+	}
+
+	class Closeable{
+		<<interface>>
+		+ close() void
+	}
+
 	class InputStream {
 		<<abstract>>
 		+read(byte[] b) int
@@ -71,7 +82,9 @@ classDiagram
 		BufferedInputStream(InputStream in, int size)
 		+read(byte[] b, int off, int len) int
 	}
-
+	
+	AutoCloseable <|-- Closeable
+	Closeable <|.. InputStream
 	InputStream <|-- FileInputStream
 	InputStream <|-- FilterInputStream 
 	FilterInputStream <| -- BufferedInputStream
@@ -337,6 +350,16 @@ FilenameFilter 文件名过滤器。
 > ```
 > 因为 FilenameFilter 接口已经被标记为函数式接口，所以示例代码中使用了 lambda 来定义这接口的实现。
 > 
+
+## 接口
+
+### Closeable
+
+IO 操作，流用完之后必须关闭。所以 IO 相关的接口的根接口是 `Closeable`
+
+### AutoCloseable
+
+`AutoCloseable` 接口是 [JDK7](Java_Note.md#JDK7) 新添加的接口，取代 [Closeable](#Closeable) 接口成为新的 IO 根接口，目的是让 io 操作流程能自动关闭流。
 
 ### <span id="javaio_io_bytestream">字节流</span>
 

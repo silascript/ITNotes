@@ -9,7 +9,7 @@ tags:
   - jsp
   - http
 created: 2023-01-31 11:31:14
-modified: 2025-07-30 21:45:19
+modified: 2026-12-07 19:15:50
 ---
 
 # Java Servlet 笔记
@@ -88,6 +88,10 @@ public class HelloServlet extends HttpServlet {
 	<scope>provided</scope>
 </dependency>
 ```
+
+### Servlet 注解
+
+Servlet 注解是从 Servlet 3.0 开始，而以 [Tomcat](Tomcat/Tomcat_Note.md) 为例，是从 Tomcat 7 开始支持 Servlet 3.0，Tomcat 7 开始支持 Servlet 注解。
 
 ---
 

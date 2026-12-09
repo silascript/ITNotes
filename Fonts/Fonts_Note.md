@@ -5,7 +5,7 @@ tags:
   - unicode
   - cjk
 created: 2023-01-31 11:31:14
-modified: 2026-11-12 12:51:02
+modified: 2026-12-09 21:15:49
 ---
 
 # 字体笔记
@@ -483,6 +483,14 @@ Google 版宋体的叫「Noto Serif CJK」，Adobe 版宋体叫「Source Han Ser
 ![HuayingMincho preview 2](https://raw.githubusercontent.com/GuiWonder/HuayingMincho/main/pic/hy0002.png)
 
 ![HuayingMincho Test](./Fonts_Note.assets/华英明朝测试.png)
+
+### Y 式明朝體
+
+[Y式明朝體](https://github.com/Steve-Yuu/YShiMincho) 这是一款衍生自 [華英明朝](#華英明朝) 的字体。
+
+![YShiMincho preview](https://github.com/Steve-Yuu/YShiMincho/raw/main/pictures/YShi%E6%98%8E%E6%9C%9D1.png)
+
+![YShiMincho Test](./Fonts_Note.assets/Y式明朝测试.png)
 
 ### 上元明朝
 

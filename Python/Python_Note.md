@@ -8,7 +8,7 @@ tags:
   - conda
   - uv
 created: 2023-08-18 19:44:52
-modified: 2026-11-07 13:11:36
+modified: 2026-12-10 11:34:25
 ---
 
 # Python 笔记
@@ -813,6 +813,24 @@ drwxr-xr-x     - silascript silascript 2025-02-18 21:44 ruff-lsp
 drwxr-xr-x     - silascript silascript 2025-02-18 21:44 yapf
 drwxr-xr-x     - silascript silascript 2025-02-18 21:44 you-get
 ```
+
+#### 其他问题
+
+##### 权限问题
+
+在执行 `pipx upgrade-all` 后，有可能出现以下类似错误提示：
+
+```shell
+sqlfluff: cannot trust the Python interpreter at /home/silascript/miniforge3/envs/lsp_tools/bin/python3.13. Another account can change it. Remove that access with `chmod g-w,o-w /home/silascript/miniforge3/envs/lsp_tools/bin/python3.13`, or run `pipx reinstall sqlfluff` with a trusted Python interpreter.
+```
+
+这大概原因是 pipx 出于安全考虑，拒绝使用具有“组写入（group-writable）”或“其他用户写入（world-writable）”权限的 Python 解释器或其所在目录。
+
+解决方法：按照提示移除多余的写入权限即可。
+
+例如：
+
+`chmod g-w,o-w /home/silascript/miniforge3/envs/lsp_tools/bin/python3.13`
 
 ---
 

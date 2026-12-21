@@ -5,7 +5,7 @@ tags:
   - unicode
   - cjk
 created: 2023-01-31 11:31:14
-modified: 2026-12-09 21:15:49
+modified: 2026-12-22 02:23:00
 ---
 
 # 字体笔记
@@ -345,9 +345,27 @@ Google 版宋体的叫「Noto Serif CJK」，Adobe 版宋体叫「Source Han Ser
 
 > 以上「色」和「配」字的图片均来自 [汉典网](https://www.zdic.net)
 
-《康熙字典》：
+《康熙字典》（**同文书局版**）：
 
-![康熙字典 配](./Fonts_Note.assets/kangxi_pei.png)
+![康熙字典 配](./Fonts_Note.assets/康熙字典_同文_配.png)
+
+![康熙字典 妃](./Fonts_Note.assets/康熙字典_同文_妃.png)
+
+《康熙字典》（**武英殿版**）：
+
+![康熙字典 配2](./Fonts_Note.assets/康熙字典_武英_配.png)
+
+![康熙字典 妃2](./Fonts_Note.assets/康熙字典_武英_妃.png)
+
+《康熙字典》（**渡部温订正版**）：
+
+![康熙字典 配3](./Fonts_Note.assets/康熙字典_渡部温_配.png)
+
+![康熙字典 妃3](./Fonts_Note.assets/康熙字典_渡部温_妃.png)
+
+> [!info] 
+> 
+> 以上康熙字典截图来自：[康熙字典网上版](https://www.kangxizidian.com)
 
 澤存堂本的《广韵》：
 

@@ -10,7 +10,7 @@ tags:
   - shell
   - network
 created: 2023-08-18 19:44:52
-modified: 2026-11-29 02:09:48
+modified: 2027-01-01 02:06:39
 ---
 
 # Linux 笔记
@@ -2148,6 +2148,10 @@ StartupWMClass=Steam++
 Categories=Network;Utility
 Keywords=Steam;Steam++;SteamTools;WattToolkit
 ```
+
+> [!info] 
+> 
+> `Actions=new-window;new-file;` 是调用下面 `[Desktop Action new-window]` 及 `[Desktop Action new-file]` 两个 `Desktop Action` 的。而每个 `Desktop Action` 中的 `Exec` 与 `Desktop Entry` 中的 `Exec` 的值类似，就是配要启动的软件的主程序。
 
 ---
 

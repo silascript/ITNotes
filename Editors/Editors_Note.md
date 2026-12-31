@@ -8,7 +8,7 @@ tags:
   - scite
   - lsp
 created: 2023-01-30 11:19:11
-modified: 2026-05-05 12:03:27
+modified: 2027-01-01 01:36:32
 ---
 
 # 编辑器笔记
@@ -201,6 +201,29 @@ style.*.35=italics,back:#ebeef3
 ## <span id="editors_pulsar">pulsar</span>
 
 [Pulsar](https://pulsar-edit.dev) 源于 Atom。
+
+---
+
+## <span id="editors_winc">Winc</span>
+
+[Winc](https://github.com/DEEIX-AI/winc) 这是使用 [Rust](../Rust/Rust_Note.md) 写的轻量级文本编辑器。
+
+> [!info] 
+> 
+> 插件、「vim 模式」、格式化等，最基本的功能都给了！个人感觉这个编辑器，已经可以替代「日益暮年」的 [Sublime](Sublime_Note.md) 了。
+
+### 相关目录
+
+* 配置： `~/.config/winc`
+* 缓存：`~/.cache/winc`
+
+### 功能简介
+
+#### 格式化
+
+能够自动检测当前系统已经安装的格式器：
+
+![winc format shotcut](./Editors_Note.assets/winc_format.png)
 
 ---
 

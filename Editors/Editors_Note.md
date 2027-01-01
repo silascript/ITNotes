@@ -8,7 +8,7 @@ tags:
   - scite
   - lsp
 created: 2023-01-30 11:19:11
-modified: 2027-01-01 11:39:55
+modified: 2027-01-02 02:39:04
 ---
 
 # 编辑器笔记
@@ -218,6 +218,14 @@ style.*.35=italics,back:#ebeef3
 * 缓存：`~/.cache/winc`
 
 ### 功能简介
+
+#### 代理
+
+```json
+"network": {
+	"proxy": "127.0.0.1:7890"
+}
+```
 
 #### 格式化
 

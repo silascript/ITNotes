@@ -8,7 +8,7 @@ tags:
   - scite
   - lsp
 created: 2023-01-30 11:19:11
-modified: 2027-01-01 01:36:32
+modified: 2027-01-01 11:39:55
 ---
 
 # 编辑器笔记
@@ -224,6 +224,34 @@ style.*.35=italics,back:#ebeef3
 能够自动检测当前系统已经安装的格式器：
 
 ![winc format shotcut](./Editors_Note.assets/winc_format.png)
+
+### 配置 LSP
+
+### Python
+
+如果只让 [pyright](../Protocols/LSP_Note.md#pyright) 做负责补全/跳转/悬停，不做类型检查，并关闭导入整理设置：
+
+```json
+
+"servers": {
+	"pyright-langserver": {
+		"settings": {
+			"pyright": {
+				"disableOrganizeImports": true
+			},
+			"python": {
+				"analysis": {
+				  "ignore": [
+					"*"
+				  ],
+				  "typeCheckingMode": "off"
+				}
+			}
+		}
+	}
+}
+
+```
 
 ---
 

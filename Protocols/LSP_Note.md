@@ -4,7 +4,7 @@ tags:
   - protocol
   - lsp
 created: 2024-04-08 00:48:22
-modified: 2026-11-07 21:04:09
+modified: 2027-01-01 02:54:09
 ---
 
 # LSP 协议笔记
@@ -646,6 +646,18 @@ npm ERR! A complete log of this run can be found in: /home/silascript/nodejs/nod
 ```
 
 这只能「暴力出奇迹了」：删除相关目录：`cache` 和 `module` 相关目录，如 `rm -rf /home/silascript/nodejs/node_global/lib/node_modules/.typescript-k7ovRQHn` 和 `rm -rf /home/silascript/nodejs/node_global/lib/node_modules/typescript `，删完再重装，就能装了！
+
+---
+
+### Vue LSP
+
+#### vue-language-server
+
+vue-language-server 是 [vuejs/language-tools](https://github.com/vuejs/language-tools) 的语言服务组件。
+
+```shell
+npm install @vue/language-server
+```
 
 ---
 

@@ -10,7 +10,7 @@ tags:
   - shell
   - network
 created: 2023-08-18 19:44:52
-modified: 2027-01-01 02:06:39
+modified: 2027-01-01 02:10:37
 ---
 
 # Linux 笔记
@@ -2147,6 +2147,31 @@ StartupNotify=true
 StartupWMClass=Steam++
 Categories=Network;Utility
 Keywords=Steam;Steam++;SteamTools;WattToolkit
+```
+
+```shell
+[Desktop Entry]
+Name=Winc
+Exec=/home/silascript/myappimages/Winc-0.4.0.AppImage %F
+# Exec=/home/silascript/myappimages/Winc-0.4.0.AppImage %U
+Icon=/home/silascript/myappimages/icons/winc.png
+X-AppImage-Version=0.4.0
+Comment=A lighter, faster desktop code editor
+Type=Application
+Terminal=false
+Categories=Development;TextEditor;
+MimeType=text/plain;inode/directory;application/json;application/javascript;application/x-shellscript;application/x-yaml;application/toml;application/xml;text/xml;text/html;text/css;text/csv;text/markdown;text/javascript;text/x-csrc;text/x-chdr;text/x-c++src;text/x-c++hdr;text/rust;text/x-python;text/x-go;text/x-java;application/pdf;application/epub+zip;application/x-winc-project;
+StartupNotify=true
+StartupWMClass=winc
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=New Window
+Name[zh_CN]=新建窗口
+Name[zh_TW]=新增視窗
+Name[zh_HK]=新增視窗
+Exec=/home/silascript/myappimages/Winc-0.4.0.AppImage %F
+
 ```
 
 > [!info] 

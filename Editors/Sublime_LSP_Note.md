@@ -7,7 +7,7 @@ tags:
   - plugin
   - lsp
 created: 2026-11-06 12:10:23
-modified: 2027-01-02 19:29:53
+modified: 2027-01-02 19:35:00
 ---
 
 # Sublime LSP 笔记
@@ -391,7 +391,7 @@ Pyrefly 可以配合 [LSP-ruff](#LSP-ruff) 插件使用。因为Pyrefly本身没
 
 #### LSP-CSS
 
-[LSP-CSS](https://github.com/sublimelsp/LSP-css) 文档上写的是用的是 [vscode-css-languageserver](../Protocols/LSP_Note.md#vscode-css-languageserver) 这货。
+[LSP-CSS](https://github.com/sublimelsp/LSP-css) 文档上写的是用的是 [vscode-css-languageserver](../Protocols/LSP_Note.md#vscode-css-languageserver) 这货，与 [VSCode](VSCode_Note.md) 用的是同款 LSP。
 
 ##### 配置
 

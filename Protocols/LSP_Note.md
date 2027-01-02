@@ -4,7 +4,7 @@ tags:
   - protocol
   - lsp
 created: 2024-04-08 00:48:22
-modified: 2027-01-02 19:33:46
+modified: 2027-01-02 19:55:49
 ---
 
 # LSP 协议笔记
@@ -578,11 +578,7 @@ npm install -g vscode-html-languageserver-bin
 
 ### <span id="lang_lsps_css">CSS LSP</span>
 
-#### <span id="lang_lsps_css_css-language-server">css-language-server</span>
-
-基于 [VSCode_Note](../Editors/VSCode_Note.md) 的
-
-##### vscode-css-languageserver
+#### vscode-css-languageserver
 
 [vscode-css-languageserver](https://github.com/Microsoft/vscode/tree/main/extensions/css-language-features/server) 是 [VSCode](../Editors/VSCode_Note.md) 的 针对 [CSS](../Frontend/CSS_Note.md) 的 [LSP](LSP_Note.md)。
 
@@ -635,15 +631,51 @@ npm install -g vscode-css-languageserver-bin
 > 
 > 其实 vscode-langservers-extracted 也已经 3 年没更的了。
 
+看下 vscode-langservers-extracted 的 `package.json`：
+
+```json
+{
+	"name": "vscode-langservers-extracted",
+	"version": "4.10.0",
+	"description": "",
+	"main": "index.js",
+	"files": [
+		"lib/",
+		"bin/"
+	],
+
+	"directories": {
+		"bin": "./bin"
+	},
+
+	"bin": {
+		"vscode-css-language-server": "bin/vscode-css-language-server",
+		"vscode-eslint-language-server": "bin/vscode-eslint-language-server",
+		"vscode-html-language-server": "bin/vscode-html-language-server",
+		"vscode-json-language-server": "bin/vscode-json-language-server",
+		"vscode-markdown-language-server": "bin/vscode-markdown-language-server"
+	},
+}
+```
+
+> [!info] 
+> 
+> 可以看到 vscode-langservers-extracted 是将 [vscode-css-languageserver](#vscode-css-languageserver) 在内的，几个 VSCode 前端相关的 LSP 都封装打包了！只不过vscode-langservers-extracted已经3年没更了，所以它打包的 [vscode-css-languageserver](#vscode-css-languageserver) 是老版本！
+> 
+
 安装：
 
 ```shell
 npm i -g vscode-langservers-extracted
 ```
 
-##### vscode-css-languageservice
+> [!tip] 
+> 
+> vscode-langservers-extracted 程序名实际是：`vscode-css-language-server`
 
-[vscode-css-languageservice](https://github.com/microsoft/vscode-css-languageservice) 这是 [VSCode](../Editors/VSCode_Note.md) 更底层的 [TypeScript_Note](../JS/TypeScript/TypeScript_Note.md) 库的 API。它比 [vscode-css-languageserver](#vscode-css-languageserver) 更底层。
+#### vscode-css-languageservice
+
+[vscode-css-languageservice](https://github.com/microsoft/vscode-css-languageservice) 这是 [VSCode](../Editors/VSCode_Note.md) 更底层的 [TypeScript](../JS/TypeScript/TypeScript_Note.md) 库的 API。它比 [vscode-css-languageserver](#vscode-css-languageserver) 更底层。
 
 安装：
 

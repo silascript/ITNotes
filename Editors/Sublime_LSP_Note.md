@@ -7,7 +7,7 @@ tags:
   - plugin
   - lsp
 created: 2026-11-06 12:10:23
-modified: 2026-11-07 21:02:50
+modified: 2027-01-02 11:47:23
 ---
 
 # Sublime LSP 笔记
@@ -340,7 +340,7 @@ Pyrefly 可以配合 [LSP-ruff](#LSP-ruff) 插件使用。因为Pyrefly本身没
 * `version`：[jdtls](../Protocols/LSP_Note.md#jdtls) 的版本，太新的版本要求 [JDK](../Java/Java_Note.md#JDK) 的版本也是非常新的。如果没有指定，那就是最新版本，而且如果有新版本，就会更新。指定版本后，就不会更新。
   > [!tip] 
  > 
- > 可以到 `.cache/sublime-text/Package\ Storage/LSP-jdtls/server` 目录查看 Sublime LSP-jdtls 用的 jdtls 的版本，如：
+ > 可以到 `~/.cache/sublime-text/Package\ Storage/LSP-jdtls/server` 目录查看 Sublime LSP-jdtls 用的 jdtls 的版本，如：
  > 
  > ```
  > drwxr-xr-x     - silascript silascript 2026-11-04 11:56 jdtls-1.58.0
@@ -349,7 +349,10 @@ Pyrefly 可以配合 [LSP-ruff](#LSP-ruff) 插件使用。因为Pyrefly本身没
 > drwxr-xr-x     - silascript silascript 2026-11-04 11:56 vscode-java-decompiler-57691a5fdacbc67a8b606e34fb636fa89687430b
 > drwxr-xr-x     - silascript silascript 2026-11-04 11:56 vscode-java-test-0.47.0
 > ```
-* `java.configuration.runtimes`：指定 Java Rumtime 版本，可以配置多个版本。
+> 
+> 如果出现 lsp 初始化问题，那就把 `~/.cache/sublime-text/Package\ Storage/LSP-jdtls` 目录删了，重启 [Sublime](Sublime_Note.md)，让它自动重新下载安装 [jdtls](../Protocols/LSP_Note.md#jdtls) 。
+* `java.configuration.runtimes`：项目项目代码的编译版本，可以配置多个版本。
+	* `default` 是指定该版本为项目默认的编译使用的版本。
 
 #### Rust 相关
 

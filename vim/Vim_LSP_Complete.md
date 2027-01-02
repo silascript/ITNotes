@@ -7,10 +7,10 @@ tags:
   - complete
   - plugin
 created: 2023-08-18 19:44:52
-modified: 2025-08-31 18:05:08
+modified: 2027-01-02 20:10:28
 ---
 
-# LSP 及补全相关
+# Vim LSP 及补全相关
 
 ---
 

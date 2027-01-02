@@ -4,7 +4,7 @@ tags:
   - protocol
   - lsp
 created: 2024-04-08 00:48:22
-modified: 2027-01-02 19:55:49
+modified: 2027-01-02 21:18:12
 ---
 
 # LSP 协议笔记
@@ -564,7 +564,17 @@ npm i -g vscode-langservers-extracted
 
 ### <span id="lang_lsps_html">HTML LSP</span>
 
-html 的 LSP 就没什么可选的，因为这东西编辑器本身就能实现代码提示，所以 LSP 大概就只有微软的：[html-language-server](https://github.com/microsoft/vscode/blob/main/extensions/html-language-features/)。
+#### vscode-html-languageserver
+
+[html-language-server](https://github.com/microsoft/vscode/blob/main/extensions/html-language-features/) 及其分发包。
+
+##### vscode-html-languageserver-bin
+
+[vscode-html-languageserver-bin](https://github.com/vscode-langservers/vscode-html-languageserver-bin) 是 [vscode-html-languageserver](#vscode-html-languageserver) 的分发包。
+
+> [!info] 
+> 
+> 2021 年已经停更
 
 安装：
 
@@ -573,6 +583,24 @@ npm install -g vscode-html-languageserver-bin
 ```
 
 这个 LSP 运行程序名是：`vscode-html-languageservice`。
+
+##### T1ckbase/vscode-langservers-extracted
+
+[T1ckbase/vscode-langservers-extracted(https://github.com/T1ckbase/vscode-langservers-extracted) 是包括了基于 [VSCode](../Editors/VSCode_Note.md) 的针对 [Html](../Frontend/Html_Note.md)、[CSS](../Frontend/CSS_Note.md) 等前端的 LSP。
+
+安装：
+
+```shell
+npm i -g @t1ckbase/vscode-langservers-extracted
+```
+
+这 LSP 包包括的 LSP 及其程序名：
+
+* `vscode-css-language-server`
+* `vscode-eslint-language-server`
+* `vscode-html-language-server`
+* `vscode-json-language-server`
+* `vscode-markdown-language-server`
 
 ---
 
@@ -605,6 +633,10 @@ npm install -g vscode-html-languageserver-bin
 
 可以看出它是依赖了了 [vscode-css-languageservice](#vscode-css-languageservice) 这个底层库。
 
+##### css-language-server
+
+[css-language-server](https://github.com/onivim/css-language-server) 其实也是提取自 [vscode-css-languageserver](#vscode-css-languageserver)，但已经 9 年不更了。
+
 安装：
 
 ```shell
@@ -613,7 +645,7 @@ npm install css-language-server -g
 
 > [!tip] 
 > 
-> vscode-css-languageserver 的程序名：`css-languageserver`
+> vscode-css-languageserver 的安装名叫 `css-language-server`，调用程序名叫：`css-languageserver`。
 
 ##### vscode-css-languageserver-bin
 
@@ -623,9 +655,9 @@ npm install css-language-server -g
 npm install -g vscode-css-languageserver-bin
 ```
 
-##### vscode-langservers-extracted
+##### hrsh7th/vscode-langservers-extracted
 
-[vscode-css-languageserver-bin](#vscode-css-languageserver-bin) 这个也已经很久没更新的，所以又有了 [vscode-langservers-extracted](https://github.com/hrsh7th/vscode-langservers-extracted) 这货。
+[vscode-css-languageserver-bin](#vscode-css-languageserver-bin) 这个也已经很久没更新的，所以又有了 [hrsh7th/vscode-langservers-extracted](https://github.com/hrsh7th/vscode-langservers-extracted) 这货。
 
 > [!info] 
 > 
@@ -662,6 +694,8 @@ npm install -g vscode-css-languageserver-bin
 > 
 > 可以看到 vscode-langservers-extracted 是将 [vscode-css-languageserver](#vscode-css-languageserver) 在内的，几个 VSCode 前端相关的 LSP 都封装打包了！只不过vscode-langservers-extracted已经3年没更了，所以它打包的 [vscode-css-languageserver](#vscode-css-languageserver) 是老版本！
 > 
+> 建议使用 [T1ckbase/vscode-langservers-extracted](#T1ckbase/vscode-langservers-extracted) 替代。
+> 
 
 安装：
 
@@ -669,9 +703,16 @@ npm install -g vscode-css-languageserver-bin
 npm i -g vscode-langservers-extracted
 ```
 
+这个包包括了以下几个 LSP：
+
+* `vscode-html-language-server`
+* `vscode-css-language-server`
+* `vscode-json-language-server`
+* `vscode-eslint-language-server`
+
 > [!tip] 
 > 
-> vscode-langservers-extracted 程序名实际是：`vscode-css-language-server`
+> CSS 的 LSP 程序名：`vscode-css-language-server`
 
 #### vscode-css-languageservice
 

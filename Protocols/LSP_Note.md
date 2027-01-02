@@ -4,7 +4,7 @@ tags:
   - protocol
   - lsp
 created: 2024-04-08 00:48:22
-modified: 2027-01-02 11:49:07
+modified: 2027-01-02 13:10:32
 ---
 
 # LSP 协议笔记
@@ -332,7 +332,7 @@ yay -S lua-language-server
 
 [ruby_language_server](https://github.com/kwerle/ruby_language_server)
 
-#### <span id="lang_lsps_ruby_rubylsp">Ruby LSP</span>
+#### <span id="lang_lsps_ruby_rubylsp">Ruby-LSP</span>
 
 [ruby-lsp](https://github.com/Shopify/ruby-lsp)
 

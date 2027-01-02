@@ -5,7 +5,7 @@ tags:
   - ruby
   - gem
 created: 2023-08-18 19:44:52
-modified: 2026-11-08 18:46:09
+modified: 2027-01-02 13:00:00
 ---
 
 # Ruby 笔记
@@ -110,6 +110,22 @@ ruby-install --system ruby 3.1.2
 > ruby-install ruby -M https://cache.ruby-china.com/pub/ruby 
 > # 指定安装的版本
 > ruby-install ruby -M https://cache.ruby-china.com/pub/ruby 3.2.2 
+> ```
+
+> [!important] 
+> 
+> Ruby 中国源（`gems.ruby-china.com` / `https://ruby-china.com`）已于 2026 年 7 月 21 日正式停服，早期的淘宝源也早已下线，建议改用仍在维护的高校镜像（如清华镜像）或直接切回官方源。
+> 
+> 
+> ```shell
+> gem sources -l
+> gem sources --remove https://gems.ruby-china.com/
+> gem sources --remove https://ruby.taobao.org/
+> gem sources --remove https://rubygems.org/
+> ```
+> 
+> ```shell
+> gem sources --add https://mirrors.tuna.tsinghua.edu.cn/rubygems/
 > ```
 
 ##### 修改部分脚本

@@ -7,7 +7,7 @@ tags:
   - plugin
   - lsp
 created: 2026-11-06 12:10:23
-modified: 2027-01-02 12:02:07
+modified: 2027-01-02 13:12:33
 ---
 
 # Sublime LSP 笔记
@@ -517,6 +517,26 @@ npm install devsense-php-ls -g
  [LSP-lua](https://packagecontrol.io/packages/LSP-lua) [![LSP-lua Repo](https://img.shields.io/github/stars/sublimelsp/LSP-lua)](https://github.com/sublimelsp/LSP-lua) 是 [Lua](../Lua/Lua_Note.md) 的 LSP 插件。
 
 这个插件依赖的是 [GitHub - LuaLS/lua-language-server: A language server that offers Lua language support - programmed in Lua · GitHub](https://github.com/LuaLS/lua-language-server) 这个 LSP。
+
+#### Ruby LSP
+
+##### ruby-lsp
+
+使用 [Ruby-LSP](../Protocols/LSP_Note.md#lang_lsps_ruby_rubylsp)，请先使用 `gem` 装好 `ruby-lsp`，然后再在 `Preferences > Package Settings > LSP > Server Configurations` 中添加 `"ruby-lsp"` 配置：
+
+```json
+"ruby-lsp": {
+	"enabled": true,
+	"command": ["ruby-lsp"],
+	"selector": "source.ruby | text.html.rails",
+	"initialization_options": {
+		"enabledFeatures": {
+			"diagnostics": true
+		},
+		"experimentalFeaturesEnabled": true
+	}
+}
+```
 
 #### LSP-bash
 

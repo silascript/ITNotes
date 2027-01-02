@@ -4,7 +4,7 @@ tags:
   - protocol
   - lsp
 created: 2024-04-08 00:48:22
-modified: 2027-01-02 13:10:32
+modified: 2027-01-02 19:33:46
 ---
 
 # LSP 协议笔记
@@ -580,7 +580,34 @@ npm install -g vscode-html-languageserver-bin
 
 #### <span id="lang_lsps_css_css-language-server">css-language-server</span>
 
-[css-language-server](https://github.com/Microsoft/vscode/tree/main/extensions/css-language-features/server)
+基于 [VSCode_Note](../Editors/VSCode_Note.md) 的
+
+##### vscode-css-languageserver
+
+[vscode-css-languageserver](https://github.com/Microsoft/vscode/tree/main/extensions/css-language-features/server) 是 [VSCode](../Editors/VSCode_Note.md) 的 针对 [CSS](../Frontend/CSS_Note.md) 的 [LSP](LSP_Note.md)。
+
+看下它的 `package.json` 部分信息：
+
+```json
+{
+  "name": "vscode-css-languageserver",
+  "description": "CSS/LESS/SCSS language server",
+  "version": "10.0.0",
+  "author": "Microsoft Corporation",
+  "license": "MIT",
+  
+  
+  "dependencies": {
+    "@vscode/l10n": "^0.0.18",
+    "vscode-css-languageservice": "^7.0.0-next.4",
+    "vscode-languageserver": "^11.0.0",
+    "vscode-uri": "^3.2.0"
+  },
+  
+}
+```
+
+可以看出它是依赖了了 [vscode-css-languageservice](#vscode-css-languageservice) 这个底层库。
 
 安装：
 
@@ -588,17 +615,41 @@ npm install -g vscode-html-languageserver-bin
 npm install css-language-server -g
 ```
 
-css-language-server 的程序名：`css-languageserver`
+> [!tip] 
+> 
+> vscode-css-languageserver 的程序名：`css-languageserver`
 
-当然，也可以安装另一个的 css lsp：
+##### vscode-css-languageserver-bin
+
+[vscode-css-languageserver-bin](https://github.com/vscode-langservers/vscode-css-languageserver-bin) 其实是对 [vscode-css-languageserver](#vscode-css-languageserver) 的封装，但 2021 年就停更了。
 
 ```shell
 npm install -g vscode-css-languageserver-bin
 ```
 
-> [!tip]
+##### vscode-langservers-extracted
+
+[vscode-css-languageserver-bin](#vscode-css-languageserver-bin) 这个也已经很久没更新的，所以又有了 [vscode-langservers-extracted](https://github.com/hrsh7th/vscode-langservers-extracted) 这货。
+
+> [!info] 
 > 
-> 还是建议装 `vscode-css-languageserver-bin` 这个 lsp，上面那个 lsp，版本号才 0.0.2，看那个鬼样子，基本不怎么更了。
+> 其实 vscode-langservers-extracted 也已经 3 年没更的了。
+
+安装：
+
+```shell
+npm i -g vscode-langservers-extracted
+```
+
+##### vscode-css-languageservice
+
+[vscode-css-languageservice](https://github.com/microsoft/vscode-css-languageservice) 这是 [VSCode](../Editors/VSCode_Note.md) 更底层的 [TypeScript_Note](../JS/TypeScript/TypeScript_Note.md) 库的 API。它比 [vscode-css-languageserver](#vscode-css-languageserver) 更底层。
+
+安装：
+
+```shell
+npm install -g vscode-css-languageservice
+```
 
 ---
 

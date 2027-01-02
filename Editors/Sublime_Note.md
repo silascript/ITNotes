@@ -5,7 +5,7 @@ tags:
   - sublimetext
   - editor
 created: 2024-07-09 18:50:20
-modified: 2026-11-06 12:14:54
+modified: 2027-01-02 12:24:39
 ---
 
 # Sublime 笔记
@@ -110,7 +110,7 @@ Linux 版中的可执行程序，是可以当成**cli**（Command Line Interface
 
 ## <span id="sublime_settings">设置</span>
 
-SublimeText 基本设置：
+### 基本设置
 
 ```json
 "font_face":"MesloLGS Nerd Font Regular",
@@ -127,9 +127,20 @@ SublimeText 基本设置：
 // 关闭多出的标题栏
 "gtk_client_side_window_decorations": false,
 ```
+> [!tip] 
+> 
 > 基本设置大概就是 字体、当前行高亮、缩进线、行号等 
-
+>
 > `"ignored_packages": ["Vintage"]` 将 `"Vintage"` 删除，就能开启 `vim` 功能。
+
+### 代理
+
+示例：
+
+```json
+"http_proxy": "http://127.0.0.1:7890",
+"https_proxy": "http://127.0.0.1:7890"
+```
 
 ---
 

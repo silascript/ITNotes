@@ -7,7 +7,7 @@ tags:
   - plugin
   - lsp
 created: 2026-11-06 12:10:23
-modified: 2027-01-02 11:47:23
+modified: 2027-01-02 12:02:07
 ---
 
 # Sublime LSP 笔记
@@ -312,7 +312,7 @@ Pyrefly 可以配合 [LSP-ruff](#LSP-ruff) 插件使用。因为Pyrefly本身没
 	"version": "1.58.0",
 	"settings": {
 		"java.codeGeneration.generateComments": true,
-
+		"java.jdt.ls.java.home": "/home/silascript/.sdkman/candidates/java/25.0.5.1+2-tem",
 		"java.configuration.runtimes": [
 			{
 				"name": "JavaSE-1.8",
@@ -351,6 +351,7 @@ Pyrefly 可以配合 [LSP-ruff](#LSP-ruff) 插件使用。因为Pyrefly本身没
 > ```
 > 
 > 如果出现 lsp 初始化问题，那就把 `~/.cache/sublime-text/Package\ Storage/LSP-jdtls` 目录删了，重启 [Sublime](Sublime_Note.md)，让它自动重新下载安装 [jdtls](../Protocols/LSP_Note.md#jdtls) 。
+* `java.jdt.ls.java.home`：这个是 [jdtls](../Protocols/LSP_Note.md#jdtls) 启动运行所需求的 JDK，指定 JDK 目录即可。
 * `java.configuration.runtimes`：项目项目代码的编译版本，可以配置多个版本。
 	* `default` 是指定该版本为项目默认的编译使用的版本。
 
